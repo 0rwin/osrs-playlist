@@ -47,6 +47,15 @@ public class TrackTagsTest
 	}
 
 	@Test
+	public void matchesIgnoringPunctuation()
+	{
+		TrackTags tags = load("");
+		// The wiki writes "Work Work Work"; the game's name has punctuation
+		assertTrue(tags.matches("Work, Work, Work", Genre.PEACEFUL_LIVELY));
+		assertTrue(tags.matches("Too Many Cooks", Genre.QUESTING_STORY) || tags.matches("Too Many Cooks", Genre.QUESTING_ACTION));
+	}
+
+	@Test
 	public void customTagsAcceptLooseGenreNames()
 	{
 		TrackTags tags = load("Harmony: pvp, Seas and Sailing\nNot a line\nAdventure : RAIDS");

@@ -94,9 +94,14 @@ public class TrackTags
 		return tags.keySet();
 	}
 
+	/**
+	 * Lowercases a track name and drops color tags, spaces and punctuation, so small spelling
+	 * differences between the wiki and the game (e.g. "Work Work Work" vs "Work, Work, Work") still match.
+	 * Letters like "æ" are kept.
+	 */
 	static String normalize(String name)
 	{
-		return Text.removeTags(name).trim().toLowerCase();
+		return Text.removeTags(name).toLowerCase().replaceAll("[^\\p{L}\\p{N}]", "");
 	}
 
 	private Map<Genre, List<String>> loadBuiltIn()
